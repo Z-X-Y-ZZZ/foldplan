@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "foldplan"
+version = "0.2.0rc2"
+description = "Audit recurring local-time jobs for missing or repeated times before deployment."
+requires-python = ">=3.10"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+keywords = ["timezone", "cron", "calendar", "daylight-saving", "ci", "workflow"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Programming Language :: Python :: 3",
+  "Topic :: Software Development :: Testing",
+]
+
+[project.optional-dependencies]
+tzdata = ["tzdata"]
+
+[project.scripts]
+foldplan = "foldplan.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
