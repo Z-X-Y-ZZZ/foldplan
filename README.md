@@ -68,6 +68,8 @@ foldplan --zone America/New_York --from 2025-10-30 --through 2025-11-04 \
   --at 01:30 --anomalies-only --format json
 ```
 
+Enter `--at` as two-digit `HH:MM` from `00:00` to `23:59`.
+`24:00` is not a time label on the selected date.
 Use `--on mon,tue,wed,thu,fri` to restrict the check to weekdays.
 The date range is inclusive. Filtering only changes which rows are printed,
 not the totals or exit status.
