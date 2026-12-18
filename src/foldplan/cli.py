@@ -21,7 +21,8 @@ def _date(raw):
 def _time(raw):
     try:
         if re.fullmatch(r"[0-9]{2}:[0-9]{2}", raw):
-            return time.fromisoformat(raw)
+            hour, minute = map(int, raw.split(":"))
+            return time(hour, minute)
     except ValueError:
         pass
     raise argparse.ArgumentTypeError("expected a valid 24-hour HH:MM time")

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "foldplan"
-version = "0.2.0rc2"
+version = "0.2.0rc3"
 description = "Audit recurring local-time jobs for missing or repeated times before deployment."
 requires-python = ">=3.10"
 readme = "README.md"

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0rc3
+
+- Keep manual `--at` within 00:00–23:59, independent of Python's ISO time
+  parser. On Python 3.14, RC2 could silently interpret `24:00` as midnight
+  on the requested date. RC3 rejects it with exit 2. No CronJob rule,
+  time-zone mapping, report field or exit-code meaning changed.
+
 ## 0.2.0rc2
 
 - Reject known host pseudo-names and the unknown-zone Factory placeholder
