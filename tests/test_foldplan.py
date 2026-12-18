@@ -128,6 +128,26 @@ class CLITests(unittest.TestCase):
                 self.assertEqual(r.stdout, "")
                 self.assertIn("error:", r.stderr)
 
+    def test_manual_clock_accepts_both_ends_of_a_date(self):
+        for at in ("00:00", "23:59"):
+            with self.subTest(at=at):
+                r = self.runcli("--zone", "Etc/UTC", "--at", at, "--format", "json")
+                self.assertEqual(r.returncode, 0, r.stderr)
+                self.assertEqual(r.stderr, "")
+                data = json.loads(r.stdout)
+                self.assertEqual(data["time"], at)
+                self.assertEqual(data["occurrences"][0]["local"], f"2025-11-02T{at}")
+                self.assertEqual(data["occurrences"][0]["instants"][0]["utc"],
+                                 f"2025-11-02T{at}:00Z")
+
+    def test_manual_clock_rejects_out_of_range_and_noncanonical_forms(self):
+        for at in ("24:00", "24:01", "23:60", "0:00", "00:00:00", "00:00Z", "００:００"):
+            with self.subTest(at=at):
+                r = self.runcli("--zone", "Etc/UTC", "--at", at, "--format", "json")
+                self.assertEqual(r.returncode, 2, (r.stdout, r.stderr))
+                self.assertEqual(r.stdout, "")
+                self.assertIn("expected a valid 24-hour HH:MM time", r.stderr)
+
     def test_host_pseudo_names_fail_closed_in_manual_mode(self):
         for name in ("LOCAL", "localtime", "posixrules"):
             with self.subTest(zone=name):
