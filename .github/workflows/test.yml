@@ -1,0 +1,31 @@
+name: Test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-latest, python: '3.10'}
+          - {os: ubuntu-latest, python: '3.12'}
+          - {os: windows-latest, python: '3.13'}
+          - {os: macos-latest, python: '3.14'}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install package and CI time-zone data
+        run: python -m pip install ".[tzdata]"
+      - name: Test packaged code
+        run: python -m unittest discover -s tests -v
+      - name: Smoke test
+        run: |
+          foldplan --version
+          python examples/demo.py
+          python examples/cronjob-demo.py
